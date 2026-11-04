@@ -1091,6 +1091,47 @@ function inicializarLoaderFormulariosGuardado() {
     });
 }
 
+function inicializarDecoracionTemporada() {
+    const contenedor = document.getElementById("decoracionTemporada");
+    const gestorTemporadas = window.AnimacionesTemporada;
+    if (!contenedor || !gestorTemporadas) {
+        return;
+    }
+
+    const etiqueta = document.getElementById("decoracionTemporadaEtiqueta");
+    const titulo = document.getElementById("decoracionTemporadaTitulo");
+
+    function aplicarTemporadaActual() {
+        const temaAnterior = contenedor.dataset.temaActivo;
+        if (temaAnterior) {
+            contenedor.classList.remove(`decoracion-temporada--${temaAnterior}`);
+            delete contenedor.dataset.temaActivo;
+        }
+
+        const animacion = gestorTemporadas.obtenerActual();
+        if (!animacion?.tema || !/^[a-z0-9-]+$/.test(animacion.tema)) {
+            contenedor.hidden = true;
+            return;
+        }
+
+        contenedor.dataset.temaActivo = animacion.tema;
+        contenedor.classList.add(`decoracion-temporada--${animacion.tema}`);
+        contenedor.setAttribute("aria-label", animacion.titulo || "Decoracion de temporada");
+        contenedor.hidden = false;
+
+        if (etiqueta) {
+            etiqueta.textContent = animacion.etiqueta || "";
+        }
+
+        if (titulo) {
+            titulo.textContent = animacion.titulo || "";
+        }
+    }
+
+    aplicarTemporadaActual();
+    gestorTemporadas.programarRevisionDiaria(aplicarTemporadaActual);
+}
+
 function inicializarToasts() {
     const toasts = document.querySelectorAll("[data-toast]");
     if (toasts.length === 0) {
@@ -1556,6 +1597,7 @@ function inicializarContenidoMetaTasas() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+    inicializarDecoracionTemporada();
     inicializarCalculadoraPublica();
     inicializarFormularioTasaCambio();
     inicializarLoaderFormulariosGuardado();

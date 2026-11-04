@@ -1,0 +1,16 @@
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuracion
+@{
+    var animaciones = Configuracion
+        .GetSection("AnimacionesTemporada")
+        .GetChildren()
+        .Select(animacion => new
+        {
+            tema = animacion["Tema"],
+            inicio = animacion["Inicio"],
+            fin = animacion["Fin"],
+            etiqueta = animacion["Etiqueta"],
+            titulo = animacion["Titulo"]
+        });
+    var animacionesJson = System.Text.Json.JsonSerializer.Serialize(animaciones);
+}
+<script id="configuracion-animaciones-temporada" type="application/json">@Html.Raw(animacionesJson)</script>

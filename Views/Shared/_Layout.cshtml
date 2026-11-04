@@ -29,30 +29,20 @@
             </nav>
         </header>
 
-        <aside class="decoracion-halloween" aria-label="Celebracion de Halloween">
-            <div class="decoracion-halloween__encabezado" aria-hidden="true">
-                <span class="decoracion-halloween__murcielago"></span>
-                <p class="decoracion-halloween__insignia">
-                    <span>Temporada de</span>
-                    <strong>Halloween</strong>
+        <aside id="decoracionTemporada" class="decoracion-temporada" aria-label="Decoracion de temporada" hidden>
+            <div class="decoracion-temporada__encabezado" aria-hidden="true">
+                <span class="decoracion-temporada__emblema"></span>
+                <p class="decoracion-temporada__insignia">
+                    <span id="decoracionTemporadaEtiqueta"></span>
+                    <strong id="decoracionTemporadaTitulo"></strong>
                 </p>
-                <span class="decoracion-halloween__murcielago decoracion-halloween__murcielago--derecho"></span>
+                <span class="decoracion-temporada__emblema decoracion-temporada__emblema--derecho"></span>
             </div>
-            <div class="decoracion-halloween__particulas" aria-hidden="true">
+            <div class="decoracion-temporada__particulas" aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
                 <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-            <div class="decoracion-halloween__siluetas" aria-hidden="true">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -62,23 +52,21 @@
                 <span></span>
                 <span></span>
             </div>
-            <div class="decoracion-halloween__costado decoracion-halloween__costado--izquierdo" aria-hidden="true">
-                <svg viewBox="0 0 120 150" focusable="false" aria-hidden="true">
-                    <path d="M58 23c-3-10 1-18 11-21 2 10-1 17-10 22Z" fill="#447044" />
-                    <path d="M60 20c29 0 48 23 45 57-3 37-23 59-45 59S18 114 15 77c-3-34 16-57 45-57Z" fill="#f28c28" />
-                    <path d="M39 25c-11 12-15 31-12 53 3 25 13 44 26 54M81 25c11 12 15 31 12 53-3 25-13 44-26 54" fill="none" stroke="#d56b1d" stroke-width="5" stroke-linecap="round" opacity=".72" />
-                    <path d="m31 66 17-9-5 18Zm58 0-17-9 5 18ZM39 97c14 13 29 13 43 0l-8 21-10-8-9 8-8-8Z" fill="#3b2148" />
-                    <path d="M23 84c21 8 53 8 75 0" fill="none" stroke="#ffb347" stroke-width="3" opacity=".75" />
-                </svg>
+            <div class="decoracion-temporada__figuras" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
-            <div class="decoracion-halloween__costado decoracion-halloween__costado--derecho" aria-hidden="true">
-                <svg viewBox="0 0 120 150" focusable="false" aria-hidden="true">
-                    <path d="M62 23c3-10-1-18-11-21-2 10 1 17 10 22Z" fill="#447044" />
-                    <path d="M60 20c29 0 48 23 45 57-3 37-23 59-45 59S18 114 15 77c-3-34 16-57 45-57Z" fill="#f28c28" />
-                    <path d="M39 25c-11 12-15 31-12 53 3 25 13 44 26 54M81 25c11 12 15 31 12 53-3 25-13 44-26 54" fill="none" stroke="#d56b1d" stroke-width="5" stroke-linecap="round" opacity=".72" />
-                    <path d="m31 66 17-9-5 18Zm58 0-17-9 5 18ZM39 97c14 13 29 13 43 0l-8 21-10-8-9 8-8-8Z" fill="#3b2148" />
-                    <path d="M23 84c21 8 53 8 75 0" fill="none" stroke="#ffb347" stroke-width="3" opacity=".75" />
-                </svg>
+            <div class="decoracion-temporada__costado decoracion-temporada__costado--izquierdo" aria-hidden="true">
+                <span class="decoracion-temporada__figura-principal"></span>
+            </div>
+            <div class="decoracion-temporada__costado decoracion-temporada__costado--derecho" aria-hidden="true">
+                <span class="decoracion-temporada__figura-principal"></span>
             </div>
         </aside>
 
@@ -122,6 +110,8 @@
         <span class="hidden sm:inline">WhatsApp</span>
     </a>
 
+    <partial name="_ConfiguracionAnimacionesTemporada" />
+    <script src="~/js/animaciones-temporada.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

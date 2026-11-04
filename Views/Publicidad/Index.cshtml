@@ -118,7 +118,10 @@
             outline: none;
         }
 
-        .bandada-murcielagos-publicidad {
+        .evento-temporada-publicidad {
+            --evento-primario: #a63d22;
+            --evento-secundario: #e79024;
+            --evento-ambiente: 183, 83, 24;
             pointer-events: none;
             position: fixed;
             inset: 0;
@@ -129,61 +132,110 @@
             transition: opacity 280ms ease, visibility 280ms ease;
         }
 
-        .bandada-murcielagos-publicidad--activa {
+        .evento-temporada-publicidad--navidad {
+            --evento-primario: #b91c1c;
+            --evento-secundario: #f0fdf4;
+            --evento-ambiente: 22, 101, 52;
+        }
+
+        .evento-temporada-publicidad--reyes-magos {
+            --evento-primario: #4338ca;
+            --evento-secundario: #e5b93f;
+            --evento-ambiente: 67, 56, 202;
+        }
+
+        .evento-temporada-publicidad--activa {
             opacity: 1;
             visibility: visible;
         }
 
-        .bandada-murcielagos-publicidad::after {
+        .evento-temporada-publicidad::after {
             position: absolute;
             inset: 0;
             content: "";
             opacity: 0;
             background:
-                radial-gradient(ellipse at 15% 78%, rgba(126, 34, 206, 0.28), transparent 30%),
-                radial-gradient(ellipse at 85% 24%, rgba(249, 115, 22, 0.22), transparent 28%),
-                linear-gradient(100deg, transparent 20%, rgba(30, 10, 43, 0.18) 48%, transparent 76%);
+                radial-gradient(ellipse at 15% 78%, rgba(var(--evento-ambiente), 0.24), transparent 30%),
+                radial-gradient(ellipse at 85% 24%, rgba(var(--evento-ambiente), 0.2), transparent 28%),
+                linear-gradient(100deg, transparent 20%, rgba(var(--evento-ambiente), 0.12) 48%, transparent 76%);
         }
 
-        .bandada-murcielagos-publicidad--activa::after {
-            animation: barridoHalloweenPublicidad 8.8s ease-in-out both;
+        .evento-temporada-publicidad--activa::after {
+            animation: barridoTemporadaPublicidad 8.8s ease-in-out both;
         }
 
-        .murcielago-publicidad {
+        .evento-temporada-publicidad__elementos {
+            position: absolute;
+            inset: 0;
+            z-index: 2;
+        }
+
+        .pavo-publicidad {
+            position: absolute;
+            bottom: 1.5vh;
+            left: -18vw;
+            z-index: 4;
+            display: none;
+            width: clamp(9rem, 14vw, 16rem);
+            height: auto;
+            opacity: 0;
+            filter:
+                drop-shadow(0 0.8rem 0.7rem rgba(0, 0, 0, 0.32))
+                drop-shadow(0 0 0.8rem rgba(231, 144, 36, 0.2));
+            will-change: transform, opacity;
+        }
+
+        .evento-temporada-publicidad--thanksgiving .pavo-publicidad {
+            display: block;
+        }
+
+        .evento-temporada-publicidad--thanksgiving.evento-temporada-publicidad--activa .pavo-publicidad {
+            animation: recorrerPavoPublicidad 8.8s cubic-bezier(0.2, 0.62, 0.34, 1) both;
+        }
+
+        .pavo-publicidad__cuerpo {
+            transform-origin: 50% 88%;
+            animation: pasoPavoPublicidad 420ms ease-in-out infinite alternate;
+        }
+
+        .elemento-temporada-publicidad {
             position: absolute;
             z-index: 2;
             top: var(--inicio-y);
             left: -12vw;
             width: var(--tamano);
-            aspect-ratio: 2 / 1;
+            aspect-ratio: 1;
             opacity: 0;
             filter:
                 drop-shadow(0 0.35rem 0.45rem rgba(0, 0, 0, 0.5))
-                drop-shadow(0 0 0.65rem rgba(126, 34, 206, 0.22));
-            animation: cruzarMurcielagoPublicidad var(--duracion) cubic-bezier(0.2, 0.64, 0.38, 1) var(--demora) both;
+                drop-shadow(0 0 0.65rem rgba(var(--evento-ambiente), 0.24));
+            animation: cruzarElementoTemporadaPublicidad var(--duracion) cubic-bezier(0.2, 0.64, 0.38, 1) var(--demora) both;
             will-change: transform, opacity;
         }
 
-        .murcielago-publicidad--inverso {
+        .elemento-temporada-publicidad--inverso {
             right: -12vw;
             left: auto;
-            animation-name: cruzarMurcielagoPublicidadInverso;
+            animation-name: cruzarElementoTemporadaPublicidadInverso;
         }
 
-        .murcielago-publicidad::before {
+        .elemento-temporada-publicidad::before {
             position: absolute;
             inset: 0;
             content: "";
-            background:
-                radial-gradient(circle at 46% 44%, #ff9d2e 0 1.8%, transparent 2.5%),
-                radial-gradient(circle at 54% 44%, #ff9d2e 0 1.8%, transparent 2.5%),
-                linear-gradient(135deg, #120719, #39134a 58%, #18091f);
-            clip-path: polygon(50% 31%, 60% 12%, 67% 36%, 100% 10%, 90% 55%, 69% 63%, 59% 82%, 50% 66%, 41% 82%, 31% 63%, 10% 55%, 0 10%, 33% 36%, 40% 12%);
-            transform-origin: 50% 48%;
-            animation: batirAlasPublicidad 320ms ease-in-out infinite alternate;
+            background: linear-gradient(135deg, var(--evento-secundario), var(--evento-primario));
+            clip-path: polygon(50% 0, 59% 20%, 76% 9%, 73% 31%, 96% 27%, 82% 48%, 100% 58%, 72% 64%, 77% 91%, 55% 75%, 50% 100%, 45% 75%, 23% 91%, 28% 64%, 0 58%, 18% 48%, 4% 27%, 27% 31%, 24% 9%, 41% 20%);
         }
 
-        @@keyframes cruzarMurcielagoPublicidad {
+        .evento-temporada-publicidad--navidad .elemento-temporada-publicidad::before {
+            clip-path: polygon(50% 0, 60% 37%, 93% 17%, 72% 49%, 100% 61%, 63% 65%, 68% 100%, 50% 73%, 32% 100%, 37% 65%, 0 61%, 28% 49%, 7% 17%, 40% 37%);
+        }
+
+        .evento-temporada-publicidad--reyes-magos .elemento-temporada-publicidad::before {
+            clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 94%, 50% 72%, 21% 94%, 32% 57%, 2% 35%, 39% 35%);
+        }
+
+        @@keyframes cruzarElementoTemporadaPublicidad {
             0% {
                 opacity: 0;
                 transform: translate3d(-8vw, 0, 0) rotate(-9deg) scale(0.72);
@@ -204,7 +256,7 @@
             }
         }
 
-        @@keyframes cruzarMurcielagoPublicidadInverso {
+        @@keyframes cruzarElementoTemporadaPublicidadInverso {
             0% {
                 opacity: 0;
                 transform: translate3d(8vw, 0, 0) rotate(9deg) scale(0.72) scaleX(-1);
@@ -225,17 +277,7 @@
             }
         }
 
-        @@keyframes batirAlasPublicidad {
-            from {
-                transform: scaleY(1) rotate(-2deg);
-            }
-
-            to {
-                transform: scaleY(0.52) rotate(2deg);
-            }
-        }
-
-        @@keyframes barridoHalloweenPublicidad {
+        @@keyframes barridoTemporadaPublicidad {
             0%,
             100% {
                 opacity: 0;
@@ -252,6 +294,41 @@
             }
         }
 
+        @@keyframes recorrerPavoPublicidad {
+            0% {
+                opacity: 0;
+                transform: translate3d(-5vw, 0, 0) scale(0.82);
+            }
+
+            9% {
+                opacity: 1;
+            }
+
+            48% {
+                opacity: 1;
+                transform: translate3d(66vw, -1.5vh, 0) scale(1.02);
+            }
+
+            82% {
+                opacity: 0.94;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(130vw, 0.8vh, 0) scale(0.88);
+            }
+        }
+
+        @@keyframes pasoPavoPublicidad {
+            from {
+                transform: translateY(0) rotate(-1.5deg);
+            }
+
+            to {
+                transform: translateY(-0.28rem) rotate(1.5deg);
+            }
+        }
+
         @@media (max-aspect-ratio: 4 / 3) {
             .pantalla-publicitaria__visor {
                 max-width: 100vw;
@@ -260,7 +337,7 @@
         }
 
         @@media (prefers-reduced-motion: reduce) {
-            .bandada-murcielagos-publicidad {
+            .evento-temporada-publicidad {
                 display: none;
             }
         }
@@ -297,23 +374,46 @@
                 }
             }
         </section>
-        <div id="bandadaMurcielagosPublicidad"
-             class="bandada-murcielagos-publicidad"
+        <div id="eventoTemporadaPublicidad"
+             class="evento-temporada-publicidad"
              data-intervalo-ms="120000"
-             aria-hidden="true"></div>
+             aria-hidden="true">
+            <div id="elementosTemporadaPublicidad" class="evento-temporada-publicidad__elementos"></div>
+            <svg class="pavo-publicidad" viewBox="0 0 240 175" focusable="false" aria-hidden="true">
+                <g class="pavo-publicidad__cuerpo">
+                    <path d="M91 89C49 83 21 56 22 24c28 3 50 20 64 47C75 38 83 12 104 2c17 20 20 46 11 72 3-35 18-59 42-68 14 27 9 53-10 76 22-29 46-41 70-32-4 31-30 54-70 62Z" fill="#a84322" />
+                    <path d="M87 87C53 75 34 55 33 34c23 7 40 24 51 48ZM105 78c-9-29-7-50 1-62 13 17 14 38 7 64Zm21 3c4-29 15-48 29-57 5 22-4 42-24 61Zm22 14c19-24 38-34 55-32-8 21-27 35-55 42Z" fill="#e79024" opacity=".92" />
+                    <path d="M88 95c12-22 38-34 62-27 28 8 43 38 33 66-9 27-38 41-65 32-27-8-42-36-34-62 1-3 2-6 4-9Z" fill="#6f321f" />
+                    <path d="M103 109c18-12 42-8 55 8-9 23-31 37-54 32-10-12-11-28-1-40Z" fill="#9b4c29" />
+                    <path d="M155 81c-1-24 7-40 22-45 14 4 19 17 14 30-4 10-12 17-23 20Z" fill="#8c3f27" />
+                    <circle cx="179" cy="48" r="19" fill="#b85c32" />
+                    <circle cx="184" cy="43" r="3.2" fill="#fff8df" />
+                    <circle cx="185" cy="43" r="1.5" fill="#24130f" />
+                    <path d="m197 50 20 7-20 8Z" fill="#f2a32b" />
+                    <path d="M171 61c12 3 18 10 16 22-8-2-14-7-18-15Z" fill="#c81e3a" />
+                    <path d="M104 158v14m31-11 4 11m-45 0h20m16 0h21" fill="none" stroke="#d38727" stroke-width="5" stroke-linecap="round" />
+                    <path d="M80 105c9-14 23-21 39-21" fill="none" stroke="#f0b34b" stroke-width="4" stroke-linecap="round" opacity=".6" />
+                </g>
+            </svg>
+        </div>
         <button id="botonPantallaCompletaPublicidad"
                 class="boton-pantalla-completa"
                 type="button"
                 aria-label="Activar pantalla completa"></button>
     </main>
 
+    <partial name="_ConfiguracionAnimacionesTemporada" />
+    <script src="~/js/animaciones-temporada.js" asp-append-version="true"></script>
     <script id="datos-publicidad-inicial" type="application/json">@Html.Raw(publicidadesIniciales)</script>
     <script>
         (function () {
             var modulo = document.getElementById("modulo-publicidad");
             var visor = document.getElementById("publicidad-visor");
             var botonPantallaCompleta = document.getElementById("botonPantallaCompletaPublicidad");
-            var bandadaMurcielagos = document.getElementById("bandadaMurcielagosPublicidad");
+            var eventoTemporada = document.getElementById("eventoTemporadaPublicidad");
+            var elementosTemporada = document.getElementById("elementosTemporadaPublicidad");
+            var gestorTemporadas = window.AnimacionesTemporada;
+            var animacionTemporada = null;
             var datosIniciales = document.getElementById("datos-publicidad-inicial");
             var urlPublicidad = modulo.getAttribute("data-url-publicidad");
             var repetirVideos = modulo.getAttribute("data-loop-videos") === "true";
@@ -326,24 +426,24 @@
             var inicioRecursoActual = 0;
             var duracionRecursoActualMs = 0;
             var cargandoRecurso = false;
-            var relojBandadaMurcielagos = null;
-            var limpiezaBandadaMurcielagos = null;
+            var relojEventoTemporada = null;
+            var limpiezaEventoTemporada = null;
 
-            function limpiarBandadaMurcielagos() {
-                if (!bandadaMurcielagos) {
+            function limpiarEventoTemporada() {
+                if (!eventoTemporada) {
                     return;
                 }
 
-                bandadaMurcielagos.classList.remove("bandada-murcielagos-publicidad--activa");
-                bandadaMurcielagos.replaceChildren();
-                limpiezaBandadaMurcielagos = null;
+                eventoTemporada.classList.remove("evento-temporada-publicidad--activa");
+                elementosTemporada?.replaceChildren();
+                limpiezaEventoTemporada = null;
             }
 
-            function crearMurcielagoPublicidad(indice) {
-                var murcielago = document.createElement("span");
+            function crearElementoTemporadaPublicidad(indice) {
+                var elemento = document.createElement("span");
                 var viajaEnSentidoInverso = indice % 5 === 0;
                 var inicioY = 5 + Math.random() * 78;
-                var tamano = 3.2 + Math.random() * 5.4;
+                var tamano = 2.4 + Math.random() * 4.6;
                 var demora = Math.random() * 2.6;
                 var duracion = 4.8 + Math.random() * 2.7;
                 var desvioMedio = -8 + Math.random() * 17;
@@ -351,50 +451,75 @@
                 var rotacion = -12 + Math.random() * 25;
                 var opacidad = 0.74 + Math.random() * 0.24;
 
-                murcielago.className = "murcielago-publicidad" + (viajaEnSentidoInverso ? " murcielago-publicidad--inverso" : "");
-                murcielago.style.setProperty("--inicio-y", inicioY.toFixed(2) + "%");
-                murcielago.style.setProperty("--tamano", tamano.toFixed(2) + "rem");
-                murcielago.style.setProperty("--demora", demora.toFixed(2) + "s");
-                murcielago.style.setProperty("--duracion", duracion.toFixed(2) + "s");
-                murcielago.style.setProperty("--desvio-medio", desvioMedio.toFixed(2) + "vh");
-                murcielago.style.setProperty("--desvio-final", desvioFinal.toFixed(2) + "vh");
-                murcielago.style.setProperty("--rotacion", rotacion.toFixed(2) + "deg");
-                murcielago.style.setProperty("--opacidad", opacidad.toFixed(2));
-                return murcielago;
+                elemento.className = "elemento-temporada-publicidad" + (viajaEnSentidoInverso ? " elemento-temporada-publicidad--inverso" : "");
+                elemento.style.setProperty("--inicio-y", inicioY.toFixed(2) + "%");
+                elemento.style.setProperty("--tamano", tamano.toFixed(2) + "rem");
+                elemento.style.setProperty("--demora", demora.toFixed(2) + "s");
+                elemento.style.setProperty("--duracion", duracion.toFixed(2) + "s");
+                elemento.style.setProperty("--desvio-medio", desvioMedio.toFixed(2) + "vh");
+                elemento.style.setProperty("--desvio-final", desvioFinal.toFixed(2) + "vh");
+                elemento.style.setProperty("--rotacion", rotacion.toFixed(2) + "deg");
+                elemento.style.setProperty("--opacidad", opacidad.toFixed(2));
+                return elemento;
             }
 
-            function mostrarBandadaMurcielagos() {
-                if (!bandadaMurcielagos ||
+            function mostrarEventoTemporada() {
+                if (!eventoTemporada ||
+                    !elementosTemporada ||
+                    !animacionTemporada ||
                     document.hidden ||
                     window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
                     return;
                 }
 
-                if (limpiezaBandadaMurcielagos !== null) {
-                    window.clearTimeout(limpiezaBandadaMurcielagos);
+                if (limpiezaEventoTemporada !== null) {
+                    window.clearTimeout(limpiezaEventoTemporada);
                 }
 
-                bandadaMurcielagos.replaceChildren();
+                elementosTemporada.replaceChildren();
                 var fragmento = document.createDocumentFragment();
                 for (var indice = 0; indice < 24; indice += 1) {
-                    fragmento.appendChild(crearMurcielagoPublicidad(indice));
+                    fragmento.appendChild(crearElementoTemporadaPublicidad(indice));
                 }
 
-                bandadaMurcielagos.appendChild(fragmento);
-                bandadaMurcielagos.classList.remove("bandada-murcielagos-publicidad--activa");
-                void bandadaMurcielagos.offsetWidth;
-                bandadaMurcielagos.classList.add("bandada-murcielagos-publicidad--activa");
-                limpiezaBandadaMurcielagos = window.setTimeout(limpiarBandadaMurcielagos, 9200);
+                elementosTemporada.appendChild(fragmento);
+                eventoTemporada.classList.remove("evento-temporada-publicidad--activa");
+                void eventoTemporada.offsetWidth;
+                eventoTemporada.classList.add("evento-temporada-publicidad--activa");
+                limpiezaEventoTemporada = window.setTimeout(limpiarEventoTemporada, 9200);
             }
 
-            function iniciarBandadaMurcielagos() {
-                if (!bandadaMurcielagos || relojBandadaMurcielagos !== null) {
+            function sincronizarEventoTemporada() {
+                if (!eventoTemporada || !gestorTemporadas) {
                     return;
                 }
 
-                var intervalo = Number(bandadaMurcielagos.getAttribute("data-intervalo-ms")) || 120000;
-                mostrarBandadaMurcielagos();
-                relojBandadaMurcielagos = window.setInterval(mostrarBandadaMurcielagos, intervalo);
+                var nuevaAnimacion = gestorTemporadas.obtenerActual();
+                var temaAnterior = animacionTemporada ? animacionTemporada.tema : "";
+                var temaNuevo = nuevaAnimacion ? nuevaAnimacion.tema : "";
+                if (temaAnterior === temaNuevo && relojEventoTemporada !== null) {
+                    return;
+                }
+
+                if (relojEventoTemporada !== null) {
+                    window.clearInterval(relojEventoTemporada);
+                    relojEventoTemporada = null;
+                }
+
+                limpiarEventoTemporada();
+                if (temaAnterior) {
+                    eventoTemporada.classList.remove("evento-temporada-publicidad--" + temaAnterior);
+                }
+
+                animacionTemporada = nuevaAnimacion;
+                if (!temaNuevo || !/^[a-z0-9-]+$/.test(temaNuevo)) {
+                    return;
+                }
+
+                eventoTemporada.classList.add("evento-temporada-publicidad--" + animacionTemporada.tema);
+                var intervalo = Number(eventoTemporada.getAttribute("data-intervalo-ms")) || 120000;
+                mostrarEventoTemporada();
+                relojEventoTemporada = window.setInterval(mostrarEventoTemporada, intervalo);
             }
 
             try {
@@ -699,7 +824,10 @@
             }
 
             iniciarActualizacionPublicidades();
-            iniciarBandadaMurcielagos();
+            sincronizarEventoTemporada();
+            if (gestorTemporadas) {
+                gestorTemporadas.programarRevisionDiaria(sincronizarEventoTemporada);
+            }
 
             if (publicidades.length > 0) {
                 iniciarRelojRevision();

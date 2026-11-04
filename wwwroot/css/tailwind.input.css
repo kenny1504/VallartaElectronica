@@ -99,18 +99,47 @@
     animation: aparecerVista 480ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
-  .decoracion-halloween {
+  .decoracion-temporada {
+    --temporada-primario: #b45309;
+    --temporada-secundario: #f59e0b;
+    --temporada-oscuro: #4c1d0f;
+    --temporada-claro: #fff7dc;
+    --temporada-ambiente: 180, 83, 9;
     pointer-events: none;
     position: fixed;
     inset: 0;
     z-index: 35;
     overflow: hidden;
     background:
-      radial-gradient(circle at 0 42%, rgba(106, 35, 154, 0.09), transparent 25%),
-      radial-gradient(circle at 100% 46%, rgba(242, 120, 22, 0.1), transparent 24%);
+      radial-gradient(circle at 0 42%, rgba(var(--temporada-ambiente), 0.09), transparent 25%),
+      radial-gradient(circle at 100% 46%, rgba(var(--temporada-ambiente), 0.08), transparent 24%);
   }
 
-  .decoracion-halloween__encabezado {
+  .decoracion-temporada--thanksgiving {
+    --temporada-primario: #a63d22;
+    --temporada-secundario: #e79024;
+    --temporada-oscuro: #4a1f17;
+    --temporada-claro: #fff1d2;
+    --temporada-ambiente: 183, 83, 24;
+  }
+
+  .decoracion-temporada--navidad {
+    --temporada-primario: #b91c1c;
+    --temporada-secundario: #d7b64a;
+    --temporada-oscuro: #14532d;
+    --temporada-claro: #f0fdf4;
+    --temporada-ambiente: 22, 101, 52;
+  }
+
+  .decoracion-temporada--reyes-magos {
+    --temporada-primario: #4338ca;
+    --temporada-secundario: #e5b93f;
+    --temporada-oscuro: #312e81;
+    --temporada-claro: #fff8d6;
+    --temporada-ambiente: 67, 56, 202;
+  }
+
+  .decoracion-temporada__encabezado {
     position: absolute;
     top: 5.55rem;
     left: 50%;
@@ -123,144 +152,164 @@
     gap: 0.8rem;
   }
 
-  .decoracion-halloween__murcielago {
-    width: clamp(3.9rem, 8vw, 5.2rem);
-    height: clamp(1.7rem, 3.6vw, 2.4rem);
+  .decoracion-temporada__emblema {
+    width: clamp(2.5rem, 5vw, 3.7rem);
+    aspect-ratio: 1;
     flex: none;
-    background:
-      radial-gradient(circle at 46% 45%, #ffad42 0 2.2%, transparent 2.8%),
-      radial-gradient(circle at 54% 45%, #ffad42 0 2.2%, transparent 2.8%),
-      #190a27;
-    clip-path: polygon(50% 34%, 61% 18%, 67% 40%, 100% 18%, 91% 58%, 69% 62%, 60% 78%, 50% 64%, 40% 78%, 31% 62%, 9% 58%, 0 18%, 33% 40%, 39% 18%);
-    opacity: 0.92;
-    filter: drop-shadow(0 7px 9px rgba(53, 16, 76, 0.32));
-    animation: volarMurcielagoHalloween 6.4s ease-in-out infinite;
+    background: linear-gradient(135deg, var(--temporada-secundario), var(--temporada-primario));
+    opacity: 0.88;
+    filter: drop-shadow(0 8px 10px rgba(var(--temporada-ambiente), 0.24));
+    animation: flotarEmblemaTemporada 6.4s ease-in-out infinite;
   }
 
-  .decoracion-halloween__murcielago--derecho {
+  .decoracion-temporada__emblema--derecho {
     animation-delay: -3.2s;
   }
 
-  .decoracion-halloween__insignia {
+  .decoracion-temporada--thanksgiving .decoracion-temporada__emblema,
+  .decoracion-temporada--thanksgiving .decoracion-temporada__figuras span,
+  .decoracion-temporada--thanksgiving .decoracion-temporada__figura-principal {
+    clip-path: polygon(50% 0, 59% 20%, 76% 9%, 73% 31%, 96% 27%, 82% 48%, 100% 58%, 72% 64%, 77% 91%, 55% 75%, 50% 100%, 45% 75%, 23% 91%, 28% 64%, 0 58%, 18% 48%, 4% 27%, 27% 31%, 24% 9%, 41% 20%);
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__emblema,
+  .decoracion-temporada--navidad .decoracion-temporada__figuras span {
+    clip-path: polygon(50% 0, 60% 37%, 93% 17%, 72% 49%, 100% 61%, 63% 65%, 68% 100%, 50% 73%, 32% 100%, 37% 65%, 0 61%, 28% 49%, 7% 17%, 40% 37%);
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__figura-principal {
+    clip-path: polygon(50% 0, 69% 27%, 60% 27%, 82% 55%, 69% 55%, 94% 86%, 58% 86%, 58% 100%, 42% 100%, 42% 86%, 6% 86%, 31% 55%, 18% 55%, 40% 27%, 31% 27%);
+  }
+
+  .decoracion-temporada--reyes-magos .decoracion-temporada__emblema,
+  .decoracion-temporada--reyes-magos .decoracion-temporada__figuras span {
+    clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 94%, 50% 72%, 21% 94%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .decoracion-temporada--reyes-magos .decoracion-temporada__figura-principal {
+    clip-path: polygon(0 22%, 23% 49%, 35% 4%, 50% 45%, 65% 4%, 77% 49%, 100% 22%, 88% 88%, 12% 88%);
+  }
+
+  .decoracion-temporada__insignia {
     display: grid;
     min-width: min(13rem, calc(100vw - 11rem));
-    border: 1px solid rgba(255, 166, 55, 0.82);
+    border: 1px solid var(--temporada-secundario);
     border-radius: 999px;
-    background: linear-gradient(135deg, #1b0c29, #4b1764 58%, #281038);
+    background: linear-gradient(135deg, var(--temporada-oscuro), var(--temporada-primario));
     box-shadow:
-      0 12px 28px rgba(42, 13, 59, 0.28),
-      0 0 0.9rem rgba(242, 140, 40, 0.13);
+      0 12px 28px rgba(var(--temporada-ambiente), 0.22),
+      0 0 0.9rem rgba(var(--temporada-ambiente), 0.12);
     padding: 0.42rem 1rem 0.5rem;
     text-align: center;
     opacity: 0.98;
   }
 
-  .decoracion-halloween__insignia span {
+  .decoracion-temporada__insignia span {
     font-size: 0.62rem;
     font-weight: 900;
     line-height: 1;
     text-transform: uppercase;
     letter-spacing: 0.18em;
-    color: #e9d5ff;
+    color: var(--temporada-claro);
   }
 
-  .decoracion-halloween__insignia strong {
+  .decoracion-temporada__insignia strong {
     margin-top: 0.12rem;
     font-size: 0.82rem;
     font-weight: 900;
     line-height: 1.15;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: #ffb347;
-    text-shadow: 0 1px 8px rgba(255, 145, 35, 0.3);
+    color: var(--temporada-secundario);
+    text-shadow: 0 1px 8px rgba(var(--temporada-ambiente), 0.26);
   }
 
-  .decoracion-halloween__costado {
+  .decoracion-temporada__costado {
     position: absolute;
     top: 50%;
     z-index: 5;
     width: clamp(4rem, 6.2vw, 5.8rem);
     opacity: 0.78;
-    filter:
-      drop-shadow(0 16px 24px rgba(45, 26, 61, 0.24))
-      drop-shadow(0 0 10px rgba(242, 140, 40, 0.12));
-    animation: flotarCalabazaHalloween 7s ease-in-out infinite;
+    filter: drop-shadow(0 16px 24px rgba(var(--temporada-ambiente), 0.2));
+    animation: flotarFiguraTemporada 7s ease-in-out infinite;
   }
 
-  .decoracion-halloween__costado--izquierdo {
+  .decoracion-temporada__costado--izquierdo {
     left: max(1.5rem, calc((100vw - 80rem) / 2 - 7.5rem));
   }
 
-  .decoracion-halloween__costado--derecho {
+  .decoracion-temporada__costado--derecho {
     right: max(1.5rem, calc((100vw - 80rem) / 2 - 7.5rem));
     animation-delay: -3.5s;
   }
 
-  .decoracion-halloween__costado svg {
+  .decoracion-temporada__figura-principal {
+    display: block;
     width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--temporada-secundario), var(--temporada-primario));
   }
 
-  .decoracion-halloween__particulas span {
+  .decoracion-temporada__particulas span {
     position: absolute;
     z-index: 20;
     width: 0.42rem;
     aspect-ratio: 1;
     border-radius: 999px;
-    background: #f28c28;
+    background: var(--temporada-secundario);
     opacity: 0.34;
-    box-shadow: 0 0 0.65rem rgba(242, 140, 40, 0.32);
-    animation: flotarParticulaHalloween 8.5s ease-in-out infinite;
+    box-shadow: 0 0 0.65rem rgba(var(--temporada-ambiente), 0.28);
+    animation: flotarParticulaTemporada 8.5s ease-in-out infinite;
   }
 
-  .decoracion-halloween__particulas span:nth-child(1) { left: 6%; top: 15%; animation-delay: -1.4s; }
-  .decoracion-halloween__particulas span:nth-child(2) { left: 13%; top: 32%; background: #8b5cf6; animation-delay: -5.2s; }
-  .decoracion-halloween__particulas span:nth-child(3) { left: 25%; top: 11%; background: #fff4dc; animation-delay: -3.1s; }
-  .decoracion-halloween__particulas span:nth-child(4) { left: 35%; top: 8%; background: #8b5cf6; animation-delay: -6.6s; }
-  .decoracion-halloween__particulas span:nth-child(5) { right: 34%; top: 9%; animation-delay: -2.5s; }
-  .decoracion-halloween__particulas span:nth-child(6) { right: 24%; top: 13%; background: #fff4dc; animation-delay: -7.2s; }
-  .decoracion-halloween__particulas span:nth-child(7) { right: 13%; top: 29%; background: #8b5cf6; animation-delay: -4.4s; }
-  .decoracion-halloween__particulas span:nth-child(8) { right: 6%; top: 16%; animation-delay: -0.8s; }
-  .decoracion-halloween__particulas span:nth-child(9) { left: 4%; bottom: 27%; background: #fff4dc; animation-delay: -6.1s; }
-  .decoracion-halloween__particulas span:nth-child(10) { left: 16%; bottom: 13%; background: #8b5cf6; animation-delay: -2.9s; }
-  .decoracion-halloween__particulas span:nth-child(11) { right: 16%; bottom: 16%; animation-delay: -5.8s; }
-  .decoracion-halloween__particulas span:nth-child(12) { right: 4%; bottom: 29%; background: #fff4dc; animation-delay: -3.7s; }
+  .decoracion-temporada__particulas span:nth-child(1) { left: 6%; top: 15%; animation-delay: -1.4s; }
+  .decoracion-temporada__particulas span:nth-child(2) { left: 13%; top: 32%; background: var(--temporada-primario); animation-delay: -5.2s; }
+  .decoracion-temporada__particulas span:nth-child(3) { left: 25%; top: 11%; background: var(--temporada-claro); animation-delay: -3.1s; }
+  .decoracion-temporada__particulas span:nth-child(4) { left: 35%; top: 8%; background: var(--temporada-primario); animation-delay: -6.6s; }
+  .decoracion-temporada__particulas span:nth-child(5) { right: 34%; top: 9%; animation-delay: -2.5s; }
+  .decoracion-temporada__particulas span:nth-child(6) { right: 24%; top: 13%; background: var(--temporada-claro); animation-delay: -7.2s; }
+  .decoracion-temporada__particulas span:nth-child(7) { right: 13%; top: 29%; background: var(--temporada-primario); animation-delay: -4.4s; }
+  .decoracion-temporada__particulas span:nth-child(8) { right: 6%; top: 16%; animation-delay: -0.8s; }
+  .decoracion-temporada__particulas span:nth-child(9) { left: 4%; bottom: 27%; background: var(--temporada-claro); animation-delay: -6.1s; }
+  .decoracion-temporada__particulas span:nth-child(10) { left: 16%; bottom: 13%; background: var(--temporada-primario); animation-delay: -2.9s; }
+  .decoracion-temporada__particulas span:nth-child(11) { right: 16%; bottom: 16%; animation-delay: -5.8s; }
+  .decoracion-temporada__particulas span:nth-child(12) { right: 4%; bottom: 29%; background: var(--temporada-claro); animation-delay: -3.7s; }
 
-  .decoracion-halloween__siluetas span {
+  .decoracion-temporada__figuras span {
     position: absolute;
     z-index: 19;
     width: clamp(1rem, 2vw, 1.65rem);
-    height: clamp(0.45rem, 0.9vw, 0.75rem);
-    background: #1b0b27;
-    clip-path: polygon(50% 33%, 62% 8%, 70% 38%, 100% 18%, 90% 62%, 67% 64%, 50% 100%, 33% 64%, 10% 62%, 0 18%, 30% 38%, 38% 8%);
-    opacity: 0.62;
-    filter: drop-shadow(0 4px 6px rgba(45, 12, 64, 0.2));
-    animation: volarSiluetaHalloween 7.5s ease-in-out infinite;
+    aspect-ratio: 1;
+    background: var(--temporada-primario);
+    opacity: 0.5;
+    filter: drop-shadow(0 4px 6px rgba(var(--temporada-ambiente), 0.18));
+    animation: flotarFiguraMenorTemporada 7.5s ease-in-out infinite;
   }
 
-  .decoracion-halloween__siluetas span:nth-child(1) { left: 8%; top: 22%; animation-delay: -1.2s; }
-  .decoracion-halloween__siluetas span:nth-child(2) { left: 20%; top: 15%; background: #6b238e; animation-delay: -4.6s; }
-  .decoracion-halloween__siluetas span:nth-child(3) { left: 29%; top: 30%; animation-delay: -2.4s; }
-  .decoracion-halloween__siluetas span:nth-child(4) { right: 29%; top: 27%; background: #d96816; animation-delay: -5.5s; }
-  .decoracion-halloween__siluetas span:nth-child(5) { right: 19%; top: 16%; animation-delay: -3.5s; }
-  .decoracion-halloween__siluetas span:nth-child(6) { right: 8%; top: 24%; background: #6b238e; animation-delay: -0.7s; }
-  .decoracion-halloween__siluetas span:nth-child(7) { left: 9%; bottom: 20%; animation-delay: -5.9s; }
-  .decoracion-halloween__siluetas span:nth-child(8) { right: 9%; bottom: 23%; background: #d96816; animation-delay: -2.8s; }
+  .decoracion-temporada__figuras span:nth-child(1) { left: 8%; top: 22%; animation-delay: -1.2s; }
+  .decoracion-temporada__figuras span:nth-child(2) { left: 20%; top: 15%; background: var(--temporada-secundario); animation-delay: -4.6s; }
+  .decoracion-temporada__figuras span:nth-child(3) { left: 29%; top: 30%; animation-delay: -2.4s; }
+  .decoracion-temporada__figuras span:nth-child(4) { right: 29%; top: 27%; background: var(--temporada-secundario); animation-delay: -5.5s; }
+  .decoracion-temporada__figuras span:nth-child(5) { right: 19%; top: 16%; animation-delay: -3.5s; }
+  .decoracion-temporada__figuras span:nth-child(6) { right: 8%; top: 24%; background: var(--temporada-secundario); animation-delay: -0.7s; }
+  .decoracion-temporada__figuras span:nth-child(7) { left: 9%; bottom: 20%; animation-delay: -5.9s; }
+  .decoracion-temporada__figuras span:nth-child(8) { right: 9%; bottom: 23%; background: var(--temporada-secundario); animation-delay: -2.8s; }
 
-  .seccion-administracion .decoracion-halloween {
+  .seccion-administracion .decoracion-temporada {
     z-index: 0;
   }
 
-  .seccion-administracion .decoracion-halloween__encabezado {
+  .seccion-administracion .decoracion-temporada__encabezado {
     opacity: 0.42;
     transform: translateX(-50%) scale(0.9);
   }
 
-  .seccion-administracion .decoracion-halloween__particulas span,
-  .seccion-administracion .decoracion-halloween__siluetas span {
+  .seccion-administracion .decoracion-temporada__particulas span,
+  .seccion-administracion .decoracion-temporada__figuras span {
     opacity: 0.16;
   }
 
-  .seccion-administracion .decoracion-halloween__costado {
+  .seccion-administracion .decoracion-temporada__costado {
     opacity: 0.14;
   }
 
@@ -328,18 +377,18 @@
   }
 }
 
-@keyframes volarMurcielagoHalloween {
+@keyframes flotarEmblemaTemporada {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(-4deg) scaleY(1);
+    transform: translate3d(0, 0, 0) rotate(-5deg) scale(0.96);
   }
 
   50% {
-    transform: translate3d(0, -0.35rem, 0) rotate(4deg) scaleY(0.82);
+    transform: translate3d(0, -0.35rem, 0) rotate(5deg) scale(1.04);
   }
 }
 
-@keyframes flotarCalabazaHalloween {
+@keyframes flotarFiguraTemporada {
   0%,
   100% {
     transform: translate3d(0, -50%, 0) rotate(-3deg);
@@ -350,7 +399,7 @@
   }
 }
 
-@keyframes flotarParticulaHalloween {
+@keyframes flotarParticulaTemporada {
   0%,
   100% {
     transform: translate3d(0, 0, 0) scale(0.85);
@@ -361,94 +410,92 @@
   }
 }
 
-@keyframes volarSiluetaHalloween {
+@keyframes flotarFiguraMenorTemporada {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) rotate(-5deg) scaleY(1);
+    transform: translate3d(0, 0, 0) rotate(-6deg) scale(0.94);
   }
 
   50% {
-    transform: translate3d(0.35rem, -0.7rem, 0) rotate(7deg) scaleY(0.75);
+    transform: translate3d(0.35rem, -0.7rem, 0) rotate(7deg) scale(1.08);
   }
 }
 
 @media (max-width: 1535px) {
-  .decoracion-halloween__costado {
+  .decoracion-temporada__costado {
     width: 3.7rem;
     opacity: 0.5;
   }
 
-  .decoracion-halloween__encabezado {
+  .decoracion-temporada__encabezado {
     width: min(28rem, calc(100vw - 2rem));
   }
 
-  .decoracion-halloween__particulas span:nth-child(n+9),
-  .decoracion-halloween__siluetas span:nth-child(n+7) {
+  .decoracion-temporada__particulas span:nth-child(n+9),
+  .decoracion-temporada__figuras span:nth-child(n+7) {
     display: none;
   }
 }
 
 @media (max-width: 1023px) {
-  .decoracion-halloween__encabezado {
+  .decoracion-temporada__encabezado {
     top: 5.35rem;
     width: min(21rem, calc(100vw - 1rem));
     gap: 0.45rem;
   }
 
-  .decoracion-halloween__murcielago {
-    width: clamp(3rem, 16vw, 4rem);
-    height: clamp(1.3rem, 7vw, 1.75rem);
+  .decoracion-temporada__emblema {
+    width: clamp(2rem, 10vw, 2.8rem);
   }
 
-  .decoracion-halloween__insignia {
+  .decoracion-temporada__insignia {
     min-width: min(10rem, calc(100vw - 9rem));
     padding: 0.34rem 0.65rem 0.4rem;
   }
 
-  .decoracion-halloween__insignia span {
+  .decoracion-temporada__insignia span {
     font-size: 0.54rem;
   }
 
-  .decoracion-halloween__insignia strong {
+  .decoracion-temporada__insignia strong {
     font-size: 0.7rem;
   }
 
-  .decoracion-halloween__costado {
+  .decoracion-temporada__costado {
     display: none;
   }
 
-  .decoracion-halloween__particulas span:nth-child(n+5),
-  .decoracion-halloween__siluetas span:nth-child(n+5) {
+  .decoracion-temporada__particulas span:nth-child(n+5),
+  .decoracion-temporada__figuras span:nth-child(n+5) {
     display: none;
   }
 
-  .decoracion-halloween__particulas span {
+  .decoracion-temporada__particulas span {
     width: 0.32rem;
     opacity: 0.22;
   }
 
-  .decoracion-halloween__siluetas span {
+  .decoracion-temporada__figuras span {
     width: clamp(0.9rem, 4vw, 1.2rem);
-    height: clamp(0.4rem, 1.8vw, 0.54rem);
     opacity: 0.26;
   }
 }
 
 @media (max-width: 420px) {
-  .decoracion-halloween__insignia {
+  .decoracion-temporada__insignia {
     min-width: 8.6rem;
   }
 
-  .decoracion-halloween__insignia span {
+  .decoracion-temporada__insignia span {
     display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .decoracion-halloween__murcielago,
-  .decoracion-halloween__costado,
-  .decoracion-halloween__particulas span,
-  .decoracion-halloween__siluetas span {
+  .decoracion-temporada__emblema,
+  .decoracion-temporada__costado,
+  .decoracion-temporada__particulas span,
+  .decoracion-temporada__figuras span {
     animation: none;
   }
 }
