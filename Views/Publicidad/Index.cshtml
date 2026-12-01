@@ -133,9 +133,9 @@
         }
 
         .evento-temporada-publicidad--navidad {
-            --evento-primario: #b91c1c;
-            --evento-secundario: #f0fdf4;
-            --evento-ambiente: 22, 101, 52;
+            --evento-primario: #c81e32;
+            --evento-secundario: #ffffff;
+            --evento-ambiente: 14, 116, 92;
         }
 
         .evento-temporada-publicidad--reyes-magos {
@@ -198,6 +198,34 @@
             animation: pasoPavoPublicidad 420ms ease-in-out infinite alternate;
         }
 
+        .trineo-publicidad {
+            position: absolute;
+            top: 10vh;
+            left: -34vw;
+            z-index: 4;
+            display: none;
+            width: clamp(20rem, 34vw, 38rem);
+            height: auto;
+            opacity: 0;
+            filter:
+                drop-shadow(0 0.8rem 0.8rem rgba(0, 0, 0, 0.36))
+                drop-shadow(0 0 1rem rgba(246, 196, 83, 0.25));
+            will-change: transform, opacity;
+        }
+
+        .evento-temporada-publicidad--navidad .trineo-publicidad {
+            display: block;
+        }
+
+        .evento-temporada-publicidad--navidad.evento-temporada-publicidad--activa .trineo-publicidad {
+            animation: recorrerTrineoPublicidad 8.8s cubic-bezier(0.19, 0.65, 0.34, 1) both;
+        }
+
+        .trineo-publicidad__grupo {
+            transform-origin: 50% 70%;
+            animation: flotarTrineoPublicidad 760ms ease-in-out infinite alternate;
+        }
+
         .elemento-temporada-publicidad {
             position: absolute;
             z-index: 2;
@@ -228,7 +256,20 @@
         }
 
         .evento-temporada-publicidad--navidad .elemento-temporada-publicidad::before {
+            background: radial-gradient(circle, #ffffff 0 38%, #dff4ff 58%, rgba(186, 230, 253, 0.78) 100%);
             clip-path: polygon(50% 0, 60% 37%, 93% 17%, 72% 49%, 100% 61%, 63% 65%, 68% 100%, 50% 73%, 32% 100%, 37% 65%, 0 61%, 28% 49%, 7% 17%, 40% 37%);
+        }
+
+        .evento-temporada-publicidad--navidad .elemento-temporada-publicidad,
+        .evento-temporada-publicidad--navidad .elemento-temporada-publicidad--inverso {
+            top: -12vh;
+            right: auto;
+            left: var(--inicio-x);
+            filter:
+                drop-shadow(0 0 0.45rem rgba(255, 255, 255, 0.9))
+                drop-shadow(0 0 0.8rem rgba(186, 230, 253, 0.58));
+            animation-name: caerCopoPublicidad;
+            animation-timing-function: linear;
         }
 
         .evento-temporada-publicidad--reyes-magos .elemento-temporada-publicidad::before {
@@ -294,6 +335,27 @@
             }
         }
 
+        @@keyframes caerCopoPublicidad {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, -12vh, 0) rotate(0deg) scale(0.64);
+            }
+
+            10%,
+            84% {
+                opacity: var(--opacidad);
+            }
+
+            48% {
+                transform: translate3d(var(--deriva), 52vh, 0) rotate(170deg) scale(1.05);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(var(--deriva-final), 116vh, 0) rotate(350deg) scale(0.78);
+            }
+        }
+
         @@keyframes recorrerPavoPublicidad {
             0% {
                 opacity: 0;
@@ -326,6 +388,41 @@
 
             to {
                 transform: translateY(-0.28rem) rotate(1.5deg);
+            }
+        }
+
+        @@keyframes recorrerTrineoPublicidad {
+            0% {
+                opacity: 0;
+                transform: translate3d(-8vw, 2vh, 0) scale(0.78);
+            }
+
+            9% {
+                opacity: 1;
+            }
+
+            48% {
+                opacity: 1;
+                transform: translate3d(70vw, -3vh, 0) scale(1.02);
+            }
+
+            84% {
+                opacity: 0.96;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate3d(142vw, 1vh, 0) scale(0.86);
+            }
+        }
+
+        @@keyframes flotarTrineoPublicidad {
+            from {
+                transform: translateY(0) rotate(-1deg);
+            }
+
+            to {
+                transform: translateY(-0.38rem) rotate(1deg);
             }
         }
 
@@ -395,6 +492,36 @@
                     <path d="M80 105c9-14 23-21 39-21" fill="none" stroke="#f0b34b" stroke-width="4" stroke-linecap="round" opacity=".6" />
                 </g>
             </svg>
+            <svg class="trineo-publicidad" viewBox="0 0 470 175" focusable="false" aria-hidden="true">
+                <g class="trineo-publicidad__grupo">
+                    <path d="M32 127c35 23 116 25 173 3 19-7 30-21 35-40l-31 8c-5 17-17 27-35 32-46 12-105 8-142-3Z" fill="#c81e32" />
+                    <path d="M24 142c61 18 151 18 205-9 12-6 22-14 29-25" fill="none" stroke="#f6c453" stroke-width="7" stroke-linecap="round" />
+                    <path d="M44 113h174l-15 24H55Z" fill="#98142a" />
+                    <rect x="61" y="58" width="44" height="53" rx="5" fill="#16845b" />
+                    <path d="M83 58v53M61 76h44" stroke="#f6c453" stroke-width="6" />
+                    <rect x="111" y="69" width="38" height="42" rx="5" fill="#f6c453" />
+                    <path d="M130 69v42M111 86h38" stroke="#c81e32" stroke-width="5" />
+                    <path d="M153 107c-4-30 3-61 25-72 24 7 38 33 31 67Z" fill="#d52b3f" />
+                    <circle cx="181" cy="31" r="18" fill="#f3c6a5" />
+                    <path d="M159 29c5-20 30-27 43-9l10 13-19-3c-8-10-21-10-34-1Z" fill="#d52b3f" />
+                    <circle cx="207" cy="33" r="7" fill="#ffffff" />
+                    <path d="M169 46c11 9 24 8 35-2-2 18-30 22-35 2Z" fill="#ffffff" />
+                    <path d="M209 95c58-22 106-24 154-8" fill="none" stroke="#f6c453" stroke-width="3" stroke-linecap="round" />
+                    <g fill="#8b4a2b" stroke="#5d2d1d" stroke-width="2.5">
+                        <ellipse cx="298" cy="91" rx="34" ry="19" />
+                        <ellipse cx="327" cy="70" rx="14" ry="17" />
+                        <ellipse cx="390" cy="87" rx="34" ry="19" />
+                        <ellipse cx="420" cy="66" rx="14" ry="17" />
+                    </g>
+                    <path d="M318 57c-9-16-10-25-4-34m8 30c7-14 14-21 22-24m67 23c-8-16-9-25-3-34m8 31c8-14 15-21 23-24" fill="none" stroke="#8b4a2b" stroke-width="5" stroke-linecap="round" />
+                    <path d="M280 106 270 132m43-26 9 26m49-28-10 28m44-29 10 28" fill="none" stroke="#6f351f" stroke-width="6" stroke-linecap="round" />
+                    <path d="M267 132h13m36 0h13m26 0h14m39-1h14" stroke="#3e251d" stroke-width="5" stroke-linecap="round" />
+                    <circle cx="332" cy="66" r="2.5" fill="#101827" />
+                    <circle cx="425" cy="62" r="2.5" fill="#101827" />
+                    <circle cx="435" cy="70" r="5" fill="#ef3340" />
+                    <path d="M286 90c8 12 18 17 30 18m61-20c8 12 18 17 30 18" fill="none" stroke="#f6c453" stroke-width="3" />
+                </g>
+            </svg>
         </div>
         <button id="botonPantallaCompletaPublicidad"
                 class="boton-pantalla-completa"
@@ -442,22 +569,28 @@
             function crearElementoTemporadaPublicidad(indice) {
                 var elemento = document.createElement("span");
                 var viajaEnSentidoInverso = indice % 5 === 0;
+                var esNavidad = animacionTemporada && animacionTemporada.tema === "navidad";
                 var inicioY = 5 + Math.random() * 78;
-                var tamano = 2.4 + Math.random() * 4.6;
-                var demora = Math.random() * 2.6;
-                var duracion = 4.8 + Math.random() * 2.7;
+                var inicioX = 2 + Math.random() * 96;
+                var tamano = esNavidad ? 0.55 + Math.random() * 1.35 : 2.4 + Math.random() * 4.6;
+                var demora = esNavidad ? Math.random() * 1.1 : Math.random() * 2.6;
+                var duracion = esNavidad ? 6.2 + Math.random() * 1.5 : 4.8 + Math.random() * 2.7;
                 var desvioMedio = -8 + Math.random() * 17;
                 var desvioFinal = -15 + Math.random() * 31;
+                var deriva = -4 + Math.random() * 9;
                 var rotacion = -12 + Math.random() * 25;
-                var opacidad = 0.74 + Math.random() * 0.24;
+                var opacidad = esNavidad ? 0.5 + Math.random() * 0.48 : 0.74 + Math.random() * 0.24;
 
                 elemento.className = "elemento-temporada-publicidad" + (viajaEnSentidoInverso ? " elemento-temporada-publicidad--inverso" : "");
                 elemento.style.setProperty("--inicio-y", inicioY.toFixed(2) + "%");
+                elemento.style.setProperty("--inicio-x", inicioX.toFixed(2) + "%");
                 elemento.style.setProperty("--tamano", tamano.toFixed(2) + "rem");
                 elemento.style.setProperty("--demora", demora.toFixed(2) + "s");
                 elemento.style.setProperty("--duracion", duracion.toFixed(2) + "s");
                 elemento.style.setProperty("--desvio-medio", desvioMedio.toFixed(2) + "vh");
                 elemento.style.setProperty("--desvio-final", desvioFinal.toFixed(2) + "vh");
+                elemento.style.setProperty("--deriva", deriva.toFixed(2) + "vw");
+                elemento.style.setProperty("--deriva-final", (-deriva * 0.45).toFixed(2) + "vw");
                 elemento.style.setProperty("--rotacion", rotacion.toFixed(2) + "deg");
                 elemento.style.setProperty("--opacidad", opacidad.toFixed(2));
                 return elemento;
@@ -478,7 +611,8 @@
 
                 elementosTemporada.replaceChildren();
                 var fragmento = document.createDocumentFragment();
-                for (var indice = 0; indice < 24; indice += 1) {
+                var totalElementos = animacionTemporada.tema === "navidad" ? 42 : 24;
+                for (var indice = 0; indice < totalElementos; indice += 1) {
                     fragmento.appendChild(crearElementoTemporadaPublicidad(indice));
                 }
 

@@ -1100,6 +1100,7 @@ function inicializarDecoracionTemporada() {
 
     const etiqueta = document.getElementById("decoracionTemporadaEtiqueta");
     const titulo = document.getElementById("decoracionTemporadaTitulo");
+    const gorroLogoNavidad = document.getElementById("gorroLogoNavidad");
 
     function aplicarTemporadaActual() {
         const temaAnterior = contenedor.dataset.temaActivo;
@@ -1111,6 +1112,9 @@ function inicializarDecoracionTemporada() {
         const animacion = gestorTemporadas.obtenerActual();
         if (!animacion?.tema || !/^[a-z0-9-]+$/.test(animacion.tema)) {
             contenedor.hidden = true;
+            if (gorroLogoNavidad) {
+                gorroLogoNavidad.hidden = true;
+            }
             return;
         }
 
@@ -1118,6 +1122,10 @@ function inicializarDecoracionTemporada() {
         contenedor.classList.add(`decoracion-temporada--${animacion.tema}`);
         contenedor.setAttribute("aria-label", animacion.titulo || "Decoracion de temporada");
         contenedor.hidden = false;
+
+        if (gorroLogoNavidad) {
+            gorroLogoNavidad.hidden = animacion.tema !== "navidad";
+        }
 
         if (etiqueta) {
             etiqueta.textContent = animacion.etiqueta || "";

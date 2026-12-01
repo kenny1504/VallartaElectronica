@@ -20,11 +20,20 @@
     <div class="min-h-screen bg-[linear-gradient(180deg,_#dcefff_0%,_#eaf5ff_18%,_#d7ebff_52%,_#eef7ff_100%)]">
         <header class="sticky top-0 z-40 border-b border-borde bg-white/90 backdrop-blur-xl">
             <nav class="mx-auto flex max-w-7xl items-center justify-center px-4 py-4 sm:px-6 lg:px-8">
-                <a asp-controller="Home" asp-action="Index" class="flex items-center justify-center">
+                <a asp-controller="Home" asp-action="Index" class="logo-marca-temporada flex items-center justify-center">
                     <img src="~/img/electronica.png"
                          asp-append-version="true"
                          alt="Electronica Vallarta"
                          class="h-12 w-auto sm:h-14" />
+                    <span id="gorroLogoNavidad" class="logo-marca-temporada__gorro" aria-hidden="true" hidden>
+                        <svg viewBox="0 0 96 76" focusable="false">
+                            <path d="M19 53C27 29 45 12 73 8c-8 9-11 19-9 29 1 6 5 11 11 15-19-7-37-5-56 1Z" fill="#d9253f" />
+                            <path d="M24 45c15-6 31-5 47 2 5 2 7 7 5 12-2 5-7 7-12 5-12-5-24-6-36-1-5 2-11 0-13-5-2-6 2-11 9-13Z" fill="#fffaf0" />
+                            <path d="M27 49c14-4 28-3 42 3" fill="none" stroke="#e5e7eb" stroke-linecap="round" stroke-width="3" />
+                            <circle cx="76" cy="10" r="9" fill="#fffaf0" />
+                            <circle cx="73" cy="7" r="3" fill="#ffffff" opacity=".92" />
+                        </svg>
+                    </span>
                 </a>
             </nav>
         </header>

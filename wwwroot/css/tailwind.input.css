@@ -99,6 +99,30 @@
     animation: aparecerVista 480ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
+  .logo-marca-temporada {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .logo-marca-temporada__gorro {
+    pointer-events: none;
+    position: absolute;
+    top: -1rem;
+    left: -0.15rem;
+    z-index: 2;
+    width: clamp(2.4rem, 2.75vw, 2.65rem);
+    transform: rotate(-5deg);
+    transform-origin: 50% 85%;
+    filter: drop-shadow(0 0.42rem 0.42rem rgba(99, 17, 31, 0.24));
+    animation: balancearGorroNavidad 4.8s ease-in-out infinite;
+  }
+
+  .logo-marca-temporada__gorro svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
   .decoracion-temporada {
     --temporada-primario: #b45309;
     --temporada-secundario: #f59e0b;
@@ -124,11 +148,49 @@
   }
 
   .decoracion-temporada--navidad {
-    --temporada-primario: #b91c1c;
-    --temporada-secundario: #d7b64a;
-    --temporada-oscuro: #14532d;
-    --temporada-claro: #f0fdf4;
-    --temporada-ambiente: 22, 101, 52;
+    --temporada-primario: #c81e32;
+    --temporada-secundario: #f6c453;
+    --temporada-oscuro: #064e3b;
+    --temporada-claro: #ffffff;
+    --temporada-ambiente: 14, 116, 92;
+    background:
+      radial-gradient(circle at 0 36%, rgba(14, 116, 92, 0.12), transparent 27%),
+      radial-gradient(circle at 100% 42%, rgba(200, 30, 50, 0.11), transparent 25%),
+      linear-gradient(180deg, rgba(224, 242, 254, 0.08), transparent 38%);
+  }
+
+  .decoracion-temporada--navidad::before {
+    content: "";
+    position: absolute;
+    top: 5.1rem;
+    left: 2%;
+    width: 96%;
+    height: 2.5rem;
+    z-index: 18;
+    border-top: 2px solid rgba(6, 78, 59, 0.34);
+    background:
+      radial-gradient(circle, #ef3340 0 0.24rem, transparent 0.29rem) 0 0.18rem / 4rem 1.4rem repeat-x,
+      radial-gradient(circle, #f6c453 0 0.24rem, transparent 0.29rem) 2rem 0.62rem / 4rem 1.4rem repeat-x,
+      radial-gradient(circle, #16a36a 0 0.22rem, transparent 0.28rem) 1rem 1.05rem / 4rem 1.4rem repeat-x;
+    filter: drop-shadow(0 0 0.35rem rgba(246, 196, 83, 0.45));
+    opacity: 0.84;
+    animation: parpadearLucesNavidad 2.8s ease-in-out infinite alternate;
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__insignia {
+    border-color: #f6c453;
+    background: linear-gradient(135deg, #064e3b 0 58%, #a50e24 100%);
+    box-shadow:
+      0 12px 28px rgba(6, 78, 59, 0.28),
+      0 0 1.15rem rgba(246, 196, 83, 0.2);
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__insignia span {
+    color: #ffffff;
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__insignia strong {
+    color: #f6c453;
   }
 
   .decoracion-temporada--reyes-magos {
@@ -177,8 +239,43 @@
     clip-path: polygon(50% 0, 60% 37%, 93% 17%, 72% 49%, 100% 61%, 63% 65%, 68% 100%, 50% 73%, 32% 100%, 37% 65%, 0 61%, 28% 49%, 7% 17%, 40% 37%);
   }
 
+  .decoracion-temporada--navidad .decoracion-temporada__emblema {
+    background: linear-gradient(135deg, #ffffff, #bae6fd 58%, #f6c453);
+    filter:
+      drop-shadow(0 0 0.45rem rgba(255, 255, 255, 0.85))
+      drop-shadow(0 0.4rem 0.65rem rgba(14, 116, 92, 0.24));
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__figuras span {
+    border-radius: 999px;
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.92) 0 10%, transparent 12%),
+      linear-gradient(135deg, #ef3340, #a50e24);
+    clip-path: circle(50%);
+    box-shadow:
+      inset -0.2rem -0.28rem 0.4rem rgba(87, 8, 25, 0.28),
+      0 0 0.55rem rgba(239, 51, 64, 0.35);
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__figuras span:nth-child(2n) {
+    background:
+      radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.92) 0 10%, transparent 12%),
+      linear-gradient(135deg, #f6c453, #c98a16);
+    box-shadow:
+      inset -0.2rem -0.28rem 0.4rem rgba(106, 66, 4, 0.25),
+      0 0 0.55rem rgba(246, 196, 83, 0.4);
+  }
+
   .decoracion-temporada--navidad .decoracion-temporada__figura-principal {
     clip-path: polygon(50% 0, 69% 27%, 60% 27%, 82% 55%, 69% 55%, 94% 86%, 58% 86%, 58% 100%, 42% 100%, 42% 86%, 6% 86%, 31% 55%, 18% 55%, 40% 27%, 31% 27%);
+    background:
+      radial-gradient(circle at 38% 48%, #ef3340 0 4%, transparent 5%),
+      radial-gradient(circle at 62% 62%, #f6c453 0 4%, transparent 5%),
+      radial-gradient(circle at 49% 76%, #ffffff 0 3.5%, transparent 4.5%),
+      linear-gradient(135deg, #16a36a, #05603f 70%);
+    filter:
+      drop-shadow(0 0 0.65rem rgba(22, 163, 106, 0.3))
+      drop-shadow(0 0.6rem 0.75rem rgba(6, 78, 59, 0.2));
   }
 
   .decoracion-temporada--reyes-magos .decoracion-temporada__emblema,
@@ -274,6 +371,35 @@
   .decoracion-temporada__particulas span:nth-child(10) { left: 16%; bottom: 13%; background: var(--temporada-primario); animation-delay: -2.9s; }
   .decoracion-temporada__particulas span:nth-child(11) { right: 16%; bottom: 16%; animation-delay: -5.8s; }
   .decoracion-temporada__particulas span:nth-child(12) { right: 4%; bottom: 29%; background: var(--temporada-claro); animation-delay: -3.7s; }
+
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span {
+    top: -8%;
+    right: auto;
+    bottom: auto;
+    width: clamp(0.32rem, 0.75vw, 0.68rem);
+    border-radius: 999px;
+    background: #ffffff;
+    box-shadow:
+      0 0 0.55rem rgba(255, 255, 255, 0.82),
+      0 0 1rem rgba(186, 230, 253, 0.46);
+    opacity: 0;
+    animation-name: caerNieveNavidad;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(1) { left: 4%; animation-duration: 8.2s; animation-delay: -1.4s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(2) { left: 13%; width: 0.38rem; animation-duration: 10.4s; animation-delay: -6.2s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(3) { left: 22%; animation-duration: 7.6s; animation-delay: -3.1s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(4) { left: 31%; width: 0.46rem; animation-duration: 11.3s; animation-delay: -8.6s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(5) { left: 40%; animation-duration: 8.8s; animation-delay: -2.5s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(6) { left: 49%; width: 0.36rem; animation-duration: 10.8s; animation-delay: -7.2s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(7) { left: 58%; animation-duration: 7.9s; animation-delay: -4.4s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(8) { left: 67%; width: 0.42rem; animation-duration: 11.8s; animation-delay: -9.8s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(9) { left: 76%; animation-duration: 8.5s; animation-delay: -6.1s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(10) { left: 84%; width: 0.34rem; animation-duration: 10.1s; animation-delay: -2.9s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(11) { left: 91%; animation-duration: 7.4s; animation-delay: -5.8s; }
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(12) { left: 97%; width: 0.4rem; animation-duration: 11.1s; animation-delay: -3.7s; }
 
   .decoracion-temporada__figuras span {
     position: absolute;
@@ -421,6 +547,51 @@
   }
 }
 
+@keyframes caerNieveNavidad {
+  0% {
+    opacity: 0;
+    transform: translate3d(-0.6rem, -8vh, 0) scale(0.72);
+  }
+
+  12%,
+  82% {
+    opacity: 0.9;
+  }
+
+  48% {
+    transform: translate3d(0.7rem, 48vh, 0) scale(1);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate3d(-0.35rem, 108vh, 0) scale(0.82);
+  }
+}
+
+@keyframes parpadearLucesNavidad {
+  0% {
+    opacity: 0.62;
+    filter: drop-shadow(0 0 0.22rem rgba(246, 196, 83, 0.3));
+  }
+
+  100% {
+    opacity: 0.96;
+    filter:
+      drop-shadow(0 0 0.48rem rgba(246, 196, 83, 0.58))
+      drop-shadow(0 0 0.25rem rgba(239, 51, 64, 0.32));
+  }
+}
+
+@keyframes balancearGorroNavidad {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+
+  50% {
+    transform: rotate(-3deg);
+  }
+}
+
 @media (max-width: 1535px) {
   .decoracion-temporada__costado {
     width: 3.7rem;
@@ -470,6 +641,14 @@
     display: none;
   }
 
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(n+5) {
+    display: block;
+  }
+
+  .decoracion-temporada--navidad .decoracion-temporada__particulas span:nth-child(n+9) {
+    display: none;
+  }
+
   .decoracion-temporada__particulas span {
     width: 0.32rem;
     opacity: 0.22;
@@ -492,6 +671,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-marca-temporada__gorro,
   .decoracion-temporada__emblema,
   .decoracion-temporada__costado,
   .decoracion-temporada__particulas span,
